@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* src/index.css (or your main CSS file) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import 'react-datepicker/dist/react-datepicker.css';
+
+
+/* Your custom global styles go below these directives */
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased; /* Enhances font rendering on WebKit browsers */
+    -moz-osx-font-smoothing: grayscale;  /* Enhances font rendering on Firefox for macOS */
+}
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    20%, 60% {
+        transform: translateX(-5px);
+    }
+    40%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+.animate-shake {
+    animation: shake 0.4s ease-in-out 1; /* duration, timing function, fill mode (for one run) */
+}
+
+/* Overall DatePicker Popover Container */
+.react-datepicker__popper {
+    z-index: 60; /* Ensure it's above other elements like your modal */
+}
+
+.react-datepicker {
+    border-radius: 0.75rem; /* rounded-xl */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* shadow-2xl */
+    border: 1px solid #d1d5db; /* gray-300 */
+    background-color: #ffffff; /* white */
+    font-family: 'Inter', sans-serif;
+    color: #1f2937; /* text-gray-900 */
+}
+
+/* Dark Mode specific styles for the DatePicker popover */
+.dark .react-datepicker {
+    border-color: #4b5563; /* dark:border-gray-600 */
+    background-color: #374151; /* dark:bg-gray-700 */
+    color: #e5e7eb; /* dark:text-gray-100 */
+}
+
+/* DatePicker Header (Month/Year display) */
+.react-datepicker__header {
+    background-color: #f9fafb; /* gray-50 */
+    border-bottom: 1px solid #e5e7eb; /* gray-100 */
+    padding-top: 1rem;
+}
+
+.dark .react-datepicker__header {
+    background-color: #374151; /* dark:bg-gray-700 */
+    border-bottom-color: #4b5563; /* dark:border-gray-600 */
+    color: #e5e7eb;
+}
+
+/* Month/Year text in header */
+.react-datepicker__current-month,
+.react-datepicker__day-name {
+    color: #1f2937; /* text-gray-900 */
+}
+
+.dark .react-datepicker__current-month,
+.dark .react-datepicker__day-name {
+    color: #e5e7eb; /* dark:text-gray-100 */
+}
+
+/* Navigation buttons (arrows) */
+.react-datepicker__navigation {
+    top: 1rem;
+    line-height: 1.7rem;
+    border: none;
+}
+.react-datepicker__navigation--previous { left: 1rem; }
+.react-datepicker__navigation--next { right: 1rem; }
+
+.react-datepicker__navigation-icon::before {
+    border-color: #3b82f6; /* blue-500 */
+    border-width: 2px 2px 0 0;
+}
+
+.dark .react-datepicker__navigation-icon::before {
+    border-color: #60a5fa; /* blue-400 */
+}
+
+/* Day grid container */
+.react-datepicker__month {
+    padding: 0.5rem;
+    background-color: #ffffff; /* white */
+}
+
+.dark .react-datepicker__month {
+    background-color: #374151; /* dark:bg-gray-700 */
+}
+
+/* Individual Days */
+.react-datepicker__day,
+.react-datepicker__time-list-item {
+    color: #1f2937; /* text-gray-900 */
+    border-radius: 0.375rem; /* rounded-md */
+    transition: background-color 0.2s ease, color 0.2s ease;
+    width: 2.1rem; /* Adjust as needed */
+    height: 2.1rem; /* Adjust as needed */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0.166rem; /* Small spacing between days */
+}
+
+.dark .react-datepicker__day,
+.dark .react-datepicker__time-list-item {
+    color: #e5e7eb; /* dark:text-gray-100 */
+}
+
+/* Hover and Focus styles for days/time items */
+.react-datepicker__day:hover,
+.react-datepicker__time-list-item:hover,
+.react-datepicker__day--keyboard-selected, /* Day selected by keyboard navigation */
+.react-datepicker__time-list-item--selected { /* Selected time item */
+    background-color: #e0f2fe; /* blue-50 */
+    color: #1f2937; /* text-gray-900 */
+}
+
+.dark .react-datepicker__day:hover,
+.dark .react-datepicker__time-list-item:hover,
+.dark .react-datepicker__day--keyboard-selected,
+.dark .react-datepicker__time-list-item--selected {
+    background-color: #4b5563; /* dark:gray-600 */
+    color: #e5e7eb; /* dark:text-gray-100 */
+}
+
+/* Selected Day */
+.react-datepicker__day--selected {
+    background-color: #3b82f6 !important; /* blue-500 */
+    color: #ffffff !important; /* white */
+    font-weight: 600; /* font-semibold */
+}
+
+/* Days outside the current month */
+.react-datepicker__day--outside-month {
+    color: #9ca3af; /* gray-400 */
+}
+
+.dark .react-datepicker__day--outside-month {
+    color: #6b7280; /* dark:gray-500 */
+}
+
+/* Time Picker Specific Styles */
+.react-datepicker__time-container {
+    border-left: 1px solid #d1d5db; /* gray-300 */
+    background-color: #ffffff; /* white */
+}
+
+.dark .react-datepicker__time-container {
+    border-color: #4b5563; /* dark:gray-600 */
+    background-color: #374151; /* dark:bg-gray-700 */
+}
+
+.react-datepicker__time-list {
+    background-color: #ffffff; /* white */
+}
+
+.dark .react-datepicker__time-list {
+    background-color: #374151; /* dark:bg-gray-700 */
+}
+/* Success toast background + text */
+.Toastify__toast--success {
+    background-color: #16a34a !important; /* Tailwind green-600 */
+    color: white !important;
+}
+
+/* Success toast icon color (SVG fill) */
+.Toastify__toast--success svg {
+    fill: white !important;
+}
+
+/* Error toast background + text */
+.Toastify__toast--error {
+    background-color: #dc2626 !important; /* Tailwind red-600 */
+    color: white !important;
+}
+
+/* Error toast icon color (SVG fill) */
+.Toastify__toast--error svg {
+    fill: white !important;
+}
+
+/* Progress bar color for success toast */
+.Toastify__progress-bar--success {
+    background: white !important;
+}
+
+/* Progress bar color for error toast */
+.Toastify__progress-bar--error {
+    background: white !important;
+}
+
+/* Close button color to white */
+.Toastify__toast--success .Toastify__close-button,
+.Toastify__toast--error .Toastify__close-button {
+    color: white !important;
+}
